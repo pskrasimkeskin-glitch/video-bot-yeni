@@ -1,6 +1,5 @@
-flask
-moviepy
-gTTS
+Flask
 gunicorn
-imageio
-decorator
+gTTS
+moviepy
+
