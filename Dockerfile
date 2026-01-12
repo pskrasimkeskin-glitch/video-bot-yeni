@@ -1,6 +1,6 @@
 FROM python:3.9-slim
 
-# Video ve resim isleme araclari
+# Gerekli sistem araçlarını yükle
 RUN apt-get update && apt-get install -y \
     imagemagick \
     libmagick++-dev \
@@ -9,8 +9,8 @@ RUN apt-get update && apt-get install -y \
     fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
 
-# ImageMagick guvenlik ayarini duzelt (Yazi yazma hatasini onler)
-RUN sed -i '/<policy domain="path" rights="none" pattern="@\*"/d' /etc/ImageMagick-6/policy.xml
+# ImageMagick ayarını yap (Hata verirse yoksay ve devam et komutu: || true)
+RUN sed -i '/<policy domain="path" rights="none" pattern="@\*"/d' /etc/ImageMagick-6/policy.xml || true
 
 WORKDIR /app
 
